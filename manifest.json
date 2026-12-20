@@ -1,0 +1,10 @@
+{
+  "id": "canvas-text-fit",
+  "name": "Canvas Text Fit",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Automatically resizes Canvas text cards to fit live preview and reading view content.",
+  "author": "JerhannSebastianXich",
+  "authorUrl": "https://github.com/JerhannSebastianXich",
+  "isDesktopOnly": true
+}

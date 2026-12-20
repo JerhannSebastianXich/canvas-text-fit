@@ -1,0 +1,406 @@
+/* Canvas 文字卡片自适应 — 统一样式与无闪跳测量探针（兼容主文档与 Obsidian 1.15+ iframe 编辑器） */
+
+:root {
+  --car-padding-y: 10px;
+  --car-padding-x: 12px;
+  --car-min-height: 44px;
+}
+
+/* ---------- 基础作用范围：仅限文字卡片（主文档容器） ---------- */
+.canvas-node-text,
+.canvas-node:has(.canvas-node-content.markdown-embed) {
+  min-width: 0 !important;
+  min-height: var(--car-min-height);
+}
+
+.canvas-node[data-car-text="true"] {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  min-height: var(--car-min-height);
+}
+
+.canvas-node[data-car-text="true"] .canvas-node-container {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  overflow: hidden;
+}
+
+.canvas-node[data-car-text="true"] .canvas-node-content {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden;
+}
+
+.canvas-node[data-car-text="true"] .markdown-embed-content {
+  width: 100%;
+  height: 100%;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.canvas-node[data-car-text="true"] iframe.embed-iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  display: block !important;
+}
+
+/* 手动拖拽缩小后允许滚动查看内容 */
+.canvas-node[data-car-text="true"][data-car-manual="true"] .canvas-node-content,
+.canvas-node[data-car-text="true"][data-car-manual="true"] .cm-scroller,
+.canvas-node[data-car-text="true"][data-car-manual="true"] .markdown-preview-view,
+html[data-car-text="true"][data-car-manual="true"] .cm-scroller {
+  overflow: auto !important;
+}
+
+/* ---------- 阅读态（主文档）：禁用原生 flex 垂直居中伪元素并对齐排版 ---------- */
+.canvas-node[data-car-text="true"] .markdown-preview-view,
+.canvas-node[data-car-text="true"] .markdown-rendered {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  font-family: var(--font-text);
+  font-size: var(--font-text-size);
+  line-height: var(--line-height-normal);
+  letter-spacing: normal;
+  background: transparent;
+  overflow-x: hidden;
+  overflow-y: hidden !important;
+  scrollbar-gutter: auto !important;
+}
+
+.canvas-node[data-car-text="true"] .markdown-preview-view::before,
+.canvas-node[data-car-text="true"] .markdown-preview-view::after {
+  display: none !important;
+  content: none !important;
+}
+
+.canvas-node[data-car-text="true"] .markdown-preview-sizer {
+  box-sizing: border-box !important;
+  display: block !important;
+  flex: none !important;
+  padding: var(--car-padding-y, 10px) var(--car-padding-x, 12px) !important;
+  margin: 0 !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: auto !important;
+  width: 100%;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  font-family: var(--font-text);
+  font-size: var(--font-text-size);
+  line-height: var(--line-height-normal);
+}
+
+/* 移除阅读视图首尾多余占位与外边距，确保普通文字与编辑态等高 */
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .markdown-preview-pusher,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .mod-header {
+  display: none !important;
+}
+
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > :first-child,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-p:first-child > p,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-h1:first-child > h1,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-h2:first-child > h2,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-h3:first-child > h3,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-h4:first-child > h4,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-h5:first-child > h5,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-h6:first-child > h6,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-ul:first-child > ul,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-ol:first-child > ol,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-blockquote:first-child > blockquote,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-pre:first-child > pre,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-table:first-child > table,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-div:first-child > .callout,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .mod-header + div > :first-child {
+  margin-top: 0 !important;
+}
+
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > :last-child,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-p:last-child > p,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-h1:last-child > h1,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-h2:last-child > h2,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-h3:last-child > h3,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-h4:last-child > h4,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-h5:last-child > h5,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-h6:last-child > h6,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-ul:last-child > ul,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-ol:last-child > ol,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-blockquote:last-child > blockquote,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-pre:last-child > pre,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-table:last-child > table,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-div:last-child > .callout {
+  margin-bottom: 0 !important;
+}
+
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-p > p {
+  margin-block-start: 0;
+  margin-block-end: 0;
+}
+
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-p + .el-p > p {
+  margin-block-start: var(--p-spacing, 1em);
+}
+
+/* ---------- 编辑态（兼容内嵌 DOM 与 Obsidian 1.15+ iframe 编辑器） ---------- */
+.canvas-node[data-car-text="true"] .cm-editor,
+.canvas-node[data-car-text="true"] .cm-scroller,
+.canvas-node[data-car-text="true"] .cm-sizer,
+.canvas-node[data-car-text="true"] .cm-contentContainer,
+html[data-car-text="true"] body,
+html[data-car-text="true"] .markdown-source-view.mod-inside-iframe,
+html[data-car-text="true"] .cm-editor,
+html[data-car-text="true"] .cm-scroller,
+html[data-car-text="true"] .cm-sizer,
+html[data-car-text="true"] .cm-contentContainer {
+  display: block !important;
+  width: 100% !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  flex: none !important;
+  box-sizing: border-box !important;
+  background: transparent;
+}
+
+html[data-car-text="true"] body,
+html[data-car-text="true"] .markdown-source-view.mod-inside-iframe,
+html[data-car-text="true"] .cm-editor,
+.canvas-node[data-car-text="true"] .cm-editor {
+  height: 100% !important;
+}
+
+.canvas-node[data-car-text="true"] .cm-scroller,
+html[data-car-text="true"] .cm-scroller {
+  height: 100% !important;
+  overflow-x: hidden;
+  overflow-y: hidden !important;
+  scrollbar-gutter: auto !important;
+  font-family: var(--font-text);
+  font-size: var(--font-text-size);
+  line-height: var(--line-height-normal);
+  letter-spacing: normal;
+}
+
+.canvas-node[data-car-text="true"] .cm-scroller::before,
+.canvas-node[data-car-text="true"] .cm-scroller::after,
+html[data-car-text="true"] .cm-scroller::before,
+html[data-car-text="true"] .cm-scroller::after {
+  display: none !important;
+  content: none !important;
+}
+
+.canvas-node[data-car-text="true"] .cm-content,
+html[data-car-text="true"] .cm-content {
+  box-sizing: border-box !important;
+  display: block !important;
+  flex: none !important;
+  padding: var(--car-padding-y, 10px) var(--car-padding-x, 12px) !important;
+  margin: 0 !important;
+  max-width: none !important;
+  min-width: 0 !important;
+  min-height: 100%;
+  width: 100% !important;
+  overflow-wrap: anywhere;
+  word-break: normal;
+  font-family: var(--font-text);
+  font-size: var(--font-text-size);
+  line-height: var(--line-height-normal);
+  letter-spacing: normal;
+}
+
+.canvas-node[data-car-text="true"] .cm-line,
+html[data-car-text="true"] .cm-line {
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  margin: 0 !important;
+  min-width: 0 !important;
+}
+
+/* 普通文本行去掉左右 padding 以与阅读态宽度严格一致；列表行必须保留 Obsidian 悬挂缩进的 padding-inline-start */
+.canvas-node[data-car-text="true"] .cm-line:not(.HyperMD-list-line),
+html[data-car-text="true"] .cm-line:not(.HyperMD-list-line) {
+  padding-inline-start: 0 !important;
+  padding-inline-end: 0 !important;
+}
+
+.canvas-node[data-car-text="true"] .cm-line.HyperMD-list-line,
+html[data-car-text="true"] .cm-line.HyperMD-list-line {
+  padding-inline-end: 0 !important;
+}
+
+/* ---------- 不可换行内容：公式、表格、代码块保留不折行并允许横向滚动 ---------- */
+.canvas-node[data-car-text="true"] .markdown-preview-sizer table,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer .table-wrapper,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer pre,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer mjx-container[display="true"],
+.canvas-node[data-car-text="true"] .markdown-preview-sizer .math-block {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+
+.canvas-node[data-car-text="true"] .markdown-preview-sizer .el-table {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 2px;
+}
+
+.canvas-node[data-car-text="true"] .markdown-preview-sizer table {
+  width: max-content;
+  max-width: none;
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+.canvas-node[data-car-text="true"] .markdown-preview-sizer pre,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer pre > code,
+.canvas-node[data-car-text="true"] .markdown-preview-sizer pre code,
+.canvas-node[data-car-text="true"] .cm-content .HyperMD-codeblock,
+html[data-car-text="true"] .cm-content .HyperMD-codeblock {
+  white-space: pre !important;
+  overflow-wrap: normal !important;
+  word-break: normal !important;
+}
+
+.canvas-node[data-car-text="true"] .markdown-preview-sizer mjx-container[display="true"] {
+  overflow-x: auto;
+  overflow-y: hidden;
+  margin: 0.4em 0;
+}
+
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-p:first-child mjx-container[display="true"],
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > :first-child mjx-container[display="true"] {
+  margin-top: 0;
+}
+
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > .el-p:last-child mjx-container[display="true"],
+.canvas-node[data-car-text="true"] .markdown-preview-sizer > :last-child mjx-container[display="true"] {
+  margin-bottom: 0;
+}
+
+.canvas-node[data-car-text="true"] .markdown-preview-sizer img,
+.canvas-node[data-car-text="true"] .cm-content img,
+html[data-car-text="true"] .cm-content img {
+  max-width: 100%;
+  height: auto;
+}
+
+/* ---------- 同步测量探针类（同一 JS Tick 内添加并移除，不会绘制中间帧） ---------- */
+.canvas-node.car-measure-width,
+.canvas-node.car-measure-width .canvas-node-container,
+.canvas-node.car-measure-width .canvas-node-content,
+.canvas-node.car-measure-width .markdown-embed-content,
+.canvas-node.car-measure-width .markdown-preview-view,
+.canvas-node.car-measure-width .markdown-preview-sizer,
+.canvas-node.car-measure-width .cm-editor,
+.canvas-node.car-measure-width .cm-scroller,
+.canvas-node.car-measure-width .cm-sizer,
+.canvas-node.car-measure-width .cm-contentContainer,
+.canvas-node.car-measure-width .cm-content,
+html.car-measure-width,
+html.car-measure-width body,
+html.car-measure-width .markdown-source-view.mod-inside-iframe,
+html.car-measure-width .cm-editor,
+html.car-measure-width .cm-scroller,
+html.car-measure-width .cm-sizer,
+html.car-measure-width .cm-contentContainer,
+html.car-measure-width .cm-content {
+  width: max-content !important;
+  min-width: 0 !important;
+  max-width: none !important;
+  flex: 0 0 auto !important;
+}
+
+.canvas-node.car-measure-width .cm-line,
+html.car-measure-width .cm-line {
+  width: max-content !important;
+  white-space: pre !important;
+}
+
+.canvas-node.car-measure-width .markdown-preview-sizer > .el-p > p,
+.canvas-node.car-measure-width .markdown-preview-sizer > .el-h1 > h1,
+.canvas-node.car-measure-width .markdown-preview-sizer > .el-h2 > h2,
+.canvas-node.car-measure-width .markdown-preview-sizer > .el-h3 > h3,
+.canvas-node.car-measure-width .markdown-preview-sizer > .el-h4 > h4,
+.canvas-node.car-measure-width .markdown-preview-sizer > .el-h5 > h5,
+.canvas-node.car-measure-width .markdown-preview-sizer > .el-h6 > h6,
+.canvas-node.car-measure-width .markdown-preview-sizer li,
+.canvas-node.car-measure-width .markdown-preview-sizer blockquote p,
+.canvas-node.car-measure-width .markdown-preview-sizer .callout-content p {
+  white-space: nowrap !important;
+}
+
+/* 高度测量阶段：固定在目标内容宽度下，并禁止滚动条占用宽度 */
+.canvas-node.car-measure-height .markdown-preview-view,
+.canvas-node.car-measure-height .markdown-preview-sizer,
+.canvas-node.car-measure-height .cm-editor,
+.canvas-node.car-measure-height .cm-scroller,
+.canvas-node.car-measure-height .cm-sizer,
+.canvas-node.car-measure-height .cm-contentContainer,
+.canvas-node.car-measure-height .cm-content,
+html.car-measure-height .markdown-source-view.mod-inside-iframe,
+html.car-measure-height .cm-editor,
+html.car-measure-height .cm-scroller,
+html.car-measure-height .cm-sizer,
+html.car-measure-height .cm-contentContainer,
+html.car-measure-height .cm-content {
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  width: 100% !important;
+  overflow: hidden !important;
+  scrollbar-gutter: auto !important;
+}
+
+/* 退出编辑异步内容未稳定前暂时锁住滚动条避免闪现 */
+.canvas-node.car-exit-settling .canvas-node-content,
+.canvas-node.car-exit-settling .markdown-preview-view {
+  overflow: hidden !important;
+}
+
+/* 当内容本身存在水平溢出（如超宽公式、表格、代码块）时允许横向滚动 */
+.canvas-node[data-car-overflow-x="true"] .cm-scroller,
+.canvas-node[data-car-overflow-x="true"] .markdown-preview-view,
+html[data-car-overflow-x="true"] .cm-scroller {
+  overflow-x: auto !important;
+  overflow-y: hidden !important;
+}
+
+/* ---------- 设置页 Obsidian 风格滑块布局 ---------- */
+.car-slider-setting .setting-item-control {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.car-slider-value {
+  min-width: 34px;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-size: var(--font-ui-small);
+  color: var(--text-normal);
+  user-select: none;
+}
+
+.car-slider-reset.is-disabled {
+  opacity: 0.35;
+  pointer-events: none;
+}
